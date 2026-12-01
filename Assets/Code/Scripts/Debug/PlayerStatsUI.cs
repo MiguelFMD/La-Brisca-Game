@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 
 public class PlayerStatsUI : MonoBehaviour
 {
@@ -51,11 +52,19 @@ public class PlayerStatsUI : MonoBehaviour
     {
         if(other != player) return;
         health.text = player.state.CurrentHealth + " / " + player.state.MaxHealth;
+        if(health.TryGetComponent<UIBounce>(out UIBounce bounce))
+        {
+            bounce.TriggerBounce();
+        }
     }
 
     public void UpdateCardsLeft(Player other)
     {
         cardsLeft.text = player.state.Deck.CountCards().ToString();
+        if(cardsLeft.TryGetComponent<UIBounce>(out UIBounce bounce))
+        {
+            bounce.TriggerBounce();
+        }
     }
 
     public void UpdateStatusEffects(Player other)
@@ -67,16 +76,38 @@ public class PlayerStatsUI : MonoBehaviour
         }
         foreach(StatusEffect statusEffect in player.state.activeStatusEffects)
         {
-            if(statusEffect is ThornsEffect) thorns.text = ":" + statusEffect.Stacks;
-            else if(statusEffect is BleedingEffect) bleed.text = ":" + statusEffect.Stacks;
+            if(statusEffect is ThornsEffect)
+            {
+                thorns.text = ":" + statusEffect.Stacks;
+                if(thorns.TryGetComponent<UIBounce>(out UIBounce bounce))
+                {
+                    bounce.TriggerBounce();
+                }
+            }
+            else if(statusEffect is BleedingEffect)
+            {
+                bleed.text = ":" + statusEffect.Stacks;
+                if(bleed.TryGetComponent<UIBounce>(out UIBounce bounce))
+                {
+                    bounce.TriggerBounce();
+                }
+            }
         }
     }
     public void UpdateInvestment(Player other)
     {
         investment.text = ":" + player.state.Investment;
+        if(investment.TryGetComponent<UIBounce>(out UIBounce bounce))
+        {
+            bounce.TriggerBounce();
+        }
     }
     public void UpdateShield(Player other)
     {
         shield.text = ":" + player.state.CurrentShield;
+        if(shield.TryGetComponent<UIBounce>(out UIBounce bounce))
+        {
+            bounce.TriggerBounce();
+        }
     }
 }
