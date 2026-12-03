@@ -1,21 +1,29 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Deck : MonoBehaviour
+public class Deck
 {
-    [SerializeField] private DeckType deckType;
-    private Queue<Card> deckCards;
+    private DeckType deckType;
+    private Stack<CardStatus> addedCards = new Stack<CardStatus>();
+    private Queue<CardStatus> deckCards = new Queue<CardStatus>();
+    private Stack<CardStatus> deadCards = new Stack<CardStatus>();
+    private PlayerState owner;
+    public event Action onCardRemoved;
 
     public void AssignDeck(DeckType newDeck)
     {
         deckType = newDeck;
     }
     
-    public Card RemoveCard()
+    public CardStatus RemoveCard()
     {
         if(!IsDeckEmpty())
         {
-            return deckCards.Dequeue();
+            CardStatus removedCard = deckCards.Dequeue();
+            deadCards.Push(removedCard);
+            onCardRemoved?.Invoke();
+            return removedCard;
         }
             
         else
@@ -25,6 +33,38 @@ public class Deck : MonoBehaviour
         }
             
     }
+
+    public int CountCards()
+    {
+        return deckCards.Count;
+    }
+    public void ReviveCards(int amount)
+    {
+        for(int i = 0; i < amount; i++)
+        {
+            CardStatus card = null;
+            if(deadCards.Count > 0) card = deadCards.Pop();
+            if(card != null) 
+            {
+                deckCards.Enqueue(card);
+            }
+        }
+    }
+
+    public void BurnCards(int amount)
+    {
+        if(deckCards.Count <= 0) return;
+        for(int i = 0; i < amount; i++)
+        {
+            RemoveCard();
+        }   
+    }
+
+    public void AddCard(CardStatus cardStatus)
+    {
+        addedCards.Push(cardStatus);
+    }
+
     public bool IsDeckEmpty()
     {
         return deckCards.Count == 0;
@@ -33,30 +73,47 @@ public class Deck : MonoBehaviour
     /// <summary>
     /// Creates a new initial deck. Use this to start a new game.
     /// </summary>
-    public void CreateDeck()
+    public void CreateDeck(Player newOwner)
     {
-        //print("Creating deck...");
-        deckCards = new Queue<Card>();
+        owner = newOwner.state;
         InitialShuffle();
+        deadCards.Clear();
     }
-    private void InitialShuffle()
+    
+    private void InitialShuffle(int? seed = null)
     {
         deckCards.Clear();
-        List<Card> cards = new List<Card>();
-        foreach(Card card in deckType.cards)
+        if (deckType == null || deckType.cards == null || deckType.cards.Length == 0)
+            return;
+
+        CardStatus[] cards = new CardStatus[deckType.cards.Length + addedCards.Count];
+        
+        for(int i = 0; i < deckType.cards.Length; i++)
         {
-            cards.Add(card);
+            CardStatus newCard = new CardStatus(deckType.cards[i], owner);
+            cards[i] = newCard;
         }
 
-        int random;
-
-        for(int c = 0; c < deckType.cards.Length - 1; c++)
+        int j = deckType.cards.Length;
+        while(addedCards.Count != 0 || j < cards.Length)
         {
-            random = Random.Range(0, cards.Count);
-            Card card = cards[random];
-            cards.RemoveAt(random);
-            deckCards.Enqueue(card);
+            cards[j] = addedCards.Pop();
+            j++;
         }
-        deckCards.Enqueue(cards[0]);
+
+        System.Random prng = seed.HasValue ? new System.Random(seed.Value) : new System.Random();
+
+        for (int i = cards.Length - 1; i > 0; i--)
+        {
+            int randomIndex = prng.Next(0, i + 1);
+            CardStatus temp = cards[i];
+            cards[i] = cards[randomIndex];
+            cards[randomIndex] = temp;
+        }
+
+        for (int i = 0; i < cards.Length; i++)
+        {
+            deckCards.Enqueue(cards[i]);
+        }
     }
 }

@@ -3,33 +3,44 @@ using UnityEngine;
 
 public class Hand : MonoBehaviour
 {
-    public List<Card> cards;
-    public int maxCardsAmount;
-    public RectTransform displayedCards;
+    [SerializeField][Range(1, 10)] private int maxCardsAmount = 3;
+    [Header("Debug")]
+    public List<CardStatus> cards;
+    public Player playerOwner;
+    
+    [Header("Events")]
+    [SerializeField] private CardGameEvent onAddedCard;
+    [SerializeField] private PlayerGameEvent onClearHand;
+    [SerializeField] private CardGameEvent onCardPlayed;
+
 
     void Awake()
     {
-        cards = new List<Card>();
+        cards = new List<CardStatus>();
+        playerOwner = GetComponent<Player>();
     }
 
-    public Card PlayCard(Card selectedCard)
+    public CardStatus PlayCard(CardStatus selectedCardStatus)
     {
-        //print("Played card is: " + selectedCard.GetCardRank() + " of " + selectedCard.GetCardSuit());
-        if(RemoveCard(selectedCard))
-            return selectedCard;
+        if(RemoveCard(selectedCardStatus))
+        {
+            onCardPlayed.Raise(selectedCardStatus);
+            return selectedCardStatus;
+        }
+            
         else
             return null;
     }
 
-    public void DrawCard(Card newCard, Player owner)
+    public void DrawCard(CardStatus newCard)
     {
-        AddCard(newCard, owner);
+        AddCard(newCard);
     }
 
     public void ClearHand()
     {
         cards.Clear();
-        RemoveDisplayedCards();
+        onClearHand.Raise(playerOwner);
     }
 
     ///--------------------Adding cards--------------------
@@ -37,40 +48,18 @@ public class Hand : MonoBehaviour
     /// <summary>
     /// Adds a card.
     /// </summary>
-    private bool AddCard(Card newCard, Player owner)
+    private bool AddCard(CardStatus newCardStatus)
     {
         if(cards.Count >= maxCardsAmount)
             return false;
         
-        cards.Add(newCard);
-        AddDisplayCard(newCard, owner);
+        cards.Add(newCardStatus);
+        onAddedCard.Raise(newCardStatus);
         return true;
     }
-
-    private void AddDisplayCard(Card newCardData, Player owner)
-    {
-        CardDisplay newCardDisplay = GameManager.Instance.GetCardVisual();
-        newCardDisplay.transform.SetParent(displayedCards, false);
-        newCardDisplay.transform.localScale = Vector3.one;
-        newCardDisplay.SetCardData(newCardData, owner);
-    }
-
-    ///--------------------Removing cards----------------
-
-    /// <summary>
-    /// Tryes to remove a card from the hand and returns true if succesfully removed the card, false if not.
-    /// </summary>
-    private bool RemoveCard(Card selectedCard)
+    
+    private bool RemoveCard(CardStatus selectedCard)
     {
         return cards.Remove(selectedCard);
-    }
-
-    private void RemoveDisplayedCards()
-    {
-        for(int c = displayedCards.childCount-1; c >= 0; c--)
-        {
-            CardDisplay card = displayedCards.GetChild(c).GetComponent<CardDisplay>();
-            card.ReturnToPool();
-        }
     }
 }
