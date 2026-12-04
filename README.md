@@ -48,9 +48,7 @@ Every trick produces a **Winner** and a **Loser**, and both players trigger the 
 | **Cups (*Copas*)** | **Heal:** Restores HP equal to card value (capped at `MaxHealth`). | **Status Cleanse:** Purges all active status effects from self **without consuming banked `Investment`**. | Emergency reset button that preserves multi-turn combo setups. |
 | **Golds (*Oros*)** | **Deck Burn:** Mills cards from the opponent's deck equal to card value. | **Bank Investment:** Stores card value as `Investment`, amplifying the next triggered `Power` before resetting to `0`. | Fuels high-impact combo turns or accelerates Deck-Out victories. |
 
-> **[MEDIA PLACEHOLDER — In-Game Screenshot / Annotated Trick Resolution]**  
-> *Insert a screenshot of an active match annotated with callouts showing: Trump indicator, Player/Enemy HP & Shield bars, active Status Effects (Bleeding/Thorns), and banked Investment counter.*
-![img] (guide-assets(img-1.png))
+![img](guide-assets/img-1.png)
 
 ### 1.4 Emergent Mechanics & Feedback Loops
 * **The Investment Engine (*Oros* Lose Loop):** Losing a trick with *Golds* banks that card's value into the player's `Investment` pool. The next time that player resolves any `Power` (such as *Swords* Direct Damage or *Golds* Deck Burn), the accumulated `Investment` is added to the card's base value and reset to `0`. Because losing with **Cups (*Copas*)** cleanses debuffs directly without invoking a `Power`, players can safely purge lethal *Bleeding* stacks while keeping their banked `Investment` intact.
