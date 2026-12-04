@@ -10,8 +10,7 @@
 > **[MEDIA PLACEHOLDER — Hero Gameplay GIF (30–45s)]**  
 > *Insert a short gameplay clip showing a full trick cycle: playing cards to the table, Trump resolution, floating damage/shield/status feedback, and an Investment combo payoff.*
 
-> **[OPTIONAL LINK PLACEHOLDER — Playable Web Build]**  
-> *Add link to Unity Play / itch.io WebGL build here if published.*
+> [Play in Browser](https://play.unity.com/en/games/e1351332-824f-44a0-8626-ab5dd1afa2ae/brisca)
 
 ---
 
