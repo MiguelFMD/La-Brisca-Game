@@ -10,12 +10,14 @@ public class TrickManager : MonoBehaviour
     [Header("Listeners Events")]
     [SerializeField] private GameEvent onGameLoaded;
     [SerializeField] private CardGameEvent onCardSelected;
+    [SerializeField] private GameEvent onCardAnimationEnded;
+    [SerializeField] private GameEvent onCardWinnerAnimationEnded;
     [Header("Raise Events")]
     [SerializeField] private GameEvent onTrickStarted;
     [SerializeField] private GameEvent onTrickEnded;
-    [SerializeField] private GameEvent onCardAnimationEnded;
     [SerializeField] private GameEvent onGameOver;
     [SerializeField] private GameEvent onPlayerVictory;
+    [SerializeField] private PlayerGameEvent onTrickResult;
     private TrickState currentState;
     [Header("Debug")]
     [SerializeField] private string currentStateName = "Ninguno";
@@ -31,23 +33,25 @@ public class TrickManager : MonoBehaviour
     {
         if(onGameLoaded == null) Debug.LogError($"[Critical] '{name}' needs 'onGameLoaded' in order to work.", this);
         if(onCardSelected == null) Debug.LogError($"[Critical] '{name}' needs 'onCardSelected' in order to work.", this);
-        //if(onCardsDealt == null) Debug.LogError($"[Critical] '{name}' needs 'onCardsDealt' in order to work.", this);
         if(onGameOver == null) Debug.LogError($"[Critical] '{name}' needs 'onGameOver' in order to work.", this);
         if(onCardAnimationEnded == null) Debug.LogError ($"[Critical] '{name}' needs 'onCardAnimationEnded' in order to work.", this);
+        if(onCardWinnerAnimationEnded == null) Debug.LogError ($"[Critical] '{name}' needs 'onCardWinnerAnimationEnded' in order to work.", this);
+        
+        
     }
     void OnEnable()
     {
         if(onGameLoaded != null) onGameLoaded.OnRaised += ResetTrick;
         if(onCardSelected != null) onCardSelected.OnRaised += CardSelected;
-        //if(onCardsDealt != null) onCardsDealt.OnRaised += HandleCardsDealt;
         if(onCardAnimationEnded != null) onCardAnimationEnded.OnRaised += HandleAnimationEnded;
+        if(onCardWinnerAnimationEnded != null) onCardWinnerAnimationEnded.OnRaised += HandleOnCardWinnerAnimation;
+        
     }
     void OnDisable()
     {
         if(onGameLoaded != null) onGameLoaded.OnRaised -= ResetTrick;
         if(onCardSelected != null) onCardSelected.OnRaised -= CardSelected;
-        //if(onCardsDealt != null) onCardsDealt.OnRaised -= HandleCardsDealt;
-        if(onCardAnimationEnded != null) onCardAnimationEnded.OnRaised -= HandleAnimationEnded;
+        if(onCardWinnerAnimationEnded != null) onCardWinnerAnimationEnded.OnRaised -= HandleOnCardWinnerAnimation;
     }
 
     void Awake()
@@ -85,11 +89,6 @@ public class TrickManager : MonoBehaviour
         currentState?.CardSelected(cardStatus);
     }
 
-    /*public void HandleCardsDealt(Player player)
-    {
-        currentState?.CardsDealt(player);
-    }*/
-
     public bool CheckPlayerTurn(PlayerState owner)
     {
         if(players[currentPlayer].state != owner)
@@ -107,7 +106,7 @@ public class TrickManager : MonoBehaviour
             currentPlayer = 0;
         else
             currentPlayer++;
-        print("Next player is: " + players[currentPlayer]);
+        //print("Next player is: " + players[currentPlayer]);
     }
 
     public bool CheckAllPlayersHavePlayed()
@@ -117,19 +116,28 @@ public class TrickManager : MonoBehaviour
             if(player.playedCard == null)
                 return false;
         }
-        print("All players have played");
+        //print("All players have played");
         return true;
     }
 
-    public void HandleAnimationEnded()
+    private void HandleAnimationEnded()
     {
         currentState?.AnimationEnded();
+    }
+
+    private void HandleOnCardWinnerAnimation()
+    {
+        ChangeState(new TrickCleanUpState(this));
     }
 
     public void RaiseTrickEnded()
     {
         if(onTrickEnded != null) onTrickEnded.Raise();
-        print("Trick ended");
+    }
+
+    public void RaiseTrickResult(Player winner)
+    {
+        if(onTrickResult != null) onTrickResult.Raise(winner);
     }
 
     public void RaiseGameOver()
@@ -165,7 +173,7 @@ public class TrickManager : MonoBehaviour
     
     public void DiscoverTriumphSuit()
     {
-        print("Discovering triumph suit...");
+        //print("Discovering triumph suit...");
         Suit newTriumphSuit = (Suit)Random.Range(0, System.Enum.GetValues(typeof(Suit)).Length);
         foreach(CardData card in triumphCards)
         {
@@ -177,6 +185,6 @@ public class TrickManager : MonoBehaviour
         }
         triumphCardDisplay.gameObject.SetActive(true);
         triumphSuit = newTriumphSuit;
-        print("The triumph suit is: " + newTriumphSuit);
+        //print("The triumph suit is: " + newTriumphSuit);
     }
 }

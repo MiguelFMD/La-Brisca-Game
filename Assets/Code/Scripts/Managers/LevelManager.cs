@@ -51,7 +51,7 @@ public class LevelManager : MonoBehaviour
 
     private void HandleOnNextLevel()
     {
-        print("---------------NEXT LEVEL----------------");
+        //print("---------------NEXT LEVEL----------------");
         LoadNewEnemy();
     }
 
