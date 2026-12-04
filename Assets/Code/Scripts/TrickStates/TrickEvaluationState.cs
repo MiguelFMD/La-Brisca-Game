@@ -16,6 +16,10 @@ public class TrickEvaluationState: TrickState
             ? _trickManager.firstPlayer.state 
             : _trickManager.secondPlayer.state;
 
+            Player playerWinner = _trickManager.firstPlayer.state == trickResult.winner 
+            ? _trickManager.firstPlayer : _trickManager.secondPlayer;
+
+            _trickManager.RaiseTrickResult(playerWinner);
             
             CombatManager.ApplyWinnerPower(winner, loser);
             CombatManager.ApplyLoserPower(loser, winner);
@@ -33,7 +37,7 @@ public class TrickEvaluationState: TrickState
         {
             Debug.LogWarning("DRAW!");
         }
-        _trickManager.ChangeState(new TrickCleanUpState(_trickManager));
+        //_trickManager.ChangeState(new TrickCleanUpState(_trickManager));
     }
 
     public override void Exit() {}
