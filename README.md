@@ -10,7 +10,7 @@
 > **[MEDIA PLACEHOLDER — Hero Gameplay GIF (30–45s)]**  
 > *Insert a short gameplay clip showing a full trick cycle: playing cards to the table, Trump resolution, floating damage/shield/status feedback, and an Investment combo payoff.*
 
-> [Play in Browser](https://play.unity.com/en/games/e1351332-824f-44a0-8626-ab5dd1afa2ae/brisca)
+[Play in Browser](https://play.unity.com/en/games/e1351332-824f-44a0-8626-ab5dd1afa2ae/brisca)
 
 ---
 
@@ -50,6 +50,7 @@ Every trick produces a **Winner** and a **Loser**, and both players trigger the 
 
 > **[MEDIA PLACEHOLDER — In-Game Screenshot / Annotated Trick Resolution]**  
 > *Insert a screenshot of an active match annotated with callouts showing: Trump indicator, Player/Enemy HP & Shield bars, active Status Effects (Bleeding/Thorns), and banked Investment counter.*
+![img] (guide-assets(img-1.png))
 
 ### 1.4 Emergent Mechanics & Feedback Loops
 * **The Investment Engine (*Oros* Lose Loop):** Losing a trick with *Golds* banks that card's value into the player's `Investment` pool. The next time that player resolves any `Power` (such as *Swords* Direct Damage or *Golds* Deck Burn), the accumulated `Investment` is added to the card's base value and reset to `0`. Because losing with **Cups (*Copas*)** cleanses debuffs directly without invoking a `Power`, players can safely purge lethal *Bleeding* stacks while keeping their banked `Investment` intact.
