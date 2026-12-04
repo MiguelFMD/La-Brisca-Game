@@ -23,8 +23,7 @@ Matches are governed by two intersecting pressure systems that prevent stalling 
 * **Health Attrition (HP $\le 0$):** Direct damage, draw-triggered *Bleeding*, and *Thorns* retaliation punish greedy setups.
 * **Deck Attrition (Deck-Out):** Players draw from personal decks at the end of each trick. Running out of cards in both hand and deck results in immediate defeat, making mill effects (*Golds* Win) a viable alternate win condition.
 
-> **[MEDIA PLACEHOLDER — High-Level Gameplay & System Loop Diagram]**  
-> *Insert a clean flowchart illustrating the turn lifecycle: Deal $\rightarrow$ Lead/Follow Play $\rightarrow$ `BriscaRules` Trick Evaluation $\rightarrow$ `CombatManager` Win/Loss Power Resolution $\rightarrow$ Draw & Status Hooks $\rightarrow$ Win/Loss Check.*
+![flowchart](guide-assets/lifecycle.png)
 
 ### 1.2 Trick-Taking Hierarchy & Base Value Mapping
 In traditional *La Brisca*, a card's trick-winning strength is decoupled from its point value, and low cards (`2–7`) score `0` points. To ensure **no card is ever a dead draw** in combat, low ranks are floored to a base combat value of **`1`**, allowing every card to act as a systemic catalyst:
