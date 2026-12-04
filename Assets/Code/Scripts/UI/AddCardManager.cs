@@ -13,6 +13,7 @@ public class AddCardManager : MonoBehaviour
         {
             randomIndex = Random.Range(0, possibleCards.cards.Length);
             visualCards.GetChild(i).GetComponent<Image>().sprite = possibleCards.cards[randomIndex].GetCardSprite();
+            visualCards.GetChild(i).GetComponent<AddCardToDeck>().SetCardData(possibleCards.cards[randomIndex]);
         }
     }
 }

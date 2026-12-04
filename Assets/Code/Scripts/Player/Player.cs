@@ -17,6 +17,8 @@ public class Player : MonoBehaviour
     [SerializeField] private PlayerGameEvent onStatusEffectChanged;
     [SerializeField] private PlayerGameEvent onInvestmentChanged;
     [SerializeField] private PlayerGameEvent onShieldChanged;
+    [Header("Listener Evetns")]
+    [SerializeField] private CardGameEvent addCardToDeck;
    
     public PlayerState state { get; private set; }
     public CardStatus playedCard => state?.PlayedCard;
@@ -29,6 +31,7 @@ public class Player : MonoBehaviour
         {
             IsEnemy = isEnemy
         };
+        if(!isEnemy) addCardToDeck.OnRaised += OnAddedCard;
         state.onCardPlayed += PlayCard;
         state.onPlayerDeath += RaisePlayerDeath;
         state.onPlayerHealthChanged += RaisePlayerHealthChanged;
@@ -40,6 +43,7 @@ public class Player : MonoBehaviour
 
     void OnDisable()
     {
+        if(!isEnemy) addCardToDeck.OnRaised -= OnAddedCard;
         state.onCardPlayed -= PlayCard;
         state.onPlayerDeath -= RaisePlayerDeath;
         state.onPlayerHealthChanged -= RaisePlayerHealthChanged;
@@ -108,9 +112,9 @@ public class Player : MonoBehaviour
         hand.DrawCard(newCard);
     }
 
-    public void OnAddedCard(CardData cardData)
+    public void OnAddedCard(CardStatus cardStatus)
     {
-        CardStatus cardStatus = new CardStatus(cardData, state);
+        cardStatus.owner = state;
         state.Deck.AddCard(cardStatus);
     }
 
@@ -126,6 +130,7 @@ public class Player : MonoBehaviour
     private void RaisePlayerDeath()
     {
         onPlayerDeath.Raise(this);
+        state.Deck.ClearAddedCards();
     }
 
     private void RaiseOnDeckCardRemoved()

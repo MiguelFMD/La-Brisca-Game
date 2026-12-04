@@ -79,6 +79,11 @@ public class Deck
         InitialShuffle();
         deadCards.Clear();
     }
+
+    public void ClearAddedCards()
+    {
+        addedCards.Clear();
+    }
     
     private void InitialShuffle(int? seed = null)
     {
