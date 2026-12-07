@@ -7,8 +7,7 @@
 
 **La Brisca** is a 1v1 tactical deckbuilder that reimagines the traditional Spanish trick-taking card game as a systemic combat battler. Rather than treating lost tricks as dead turns, every suit triggers asymmetric combat mechanics on **both wins and losses**, creating an emergent tug-of-war across two simultaneous win conditions: **HP depletion** and **Deck-Out attrition**.
 
-> **[MEDIA PLACEHOLDER — Hero Gameplay GIF (30–45s)]**  
-> *Insert a short gameplay clip showing a full trick cycle: playing cards to the table, Trump resolution, floating damage/shield/status feedback, and an Investment combo payoff.*
+![gameplay](guide-assets/initial.gif)
 
 [Play in Browser](https://play.unity.com/en/games/e1351332-824f-44a0-8626-ab5dd1afa2ae/brisca)
 
