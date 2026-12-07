@@ -171,10 +171,9 @@ Packages/packages-lock.json linguist-generated
 LightingData.asset     binary
 
 
-Assets/TextMesh*Pro/** linguist-vendored linguist-detectable=false
-*.shader linguist-vendored linguist-detectable=false
-*.shadergraph linguist-vendored linguist-detectable=false
-*.shadersubgraph linguist-vendored linguist-detectable=false
-*.hlsl linguist-vendored linguist-detectable=false
-*.cginc linguist-vendored linguist-detectable=false
-*.compute linguist-vendored linguist-detectable=false
+Assets/TextMesh?Pro/** linguist-generated
+Assets/Art/** linguist-generated
+*.shader linguist-generated
+*.hlsl linguist-generated
+*.cginc linguist-generated
+
