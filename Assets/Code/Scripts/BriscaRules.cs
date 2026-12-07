@@ -6,6 +6,7 @@ public enum Suit
     Golds,
     Swords
 }
+
 [System.Serializable]
 public enum Rank
 {
