@@ -121,8 +121,7 @@ Content creation and encounter balancing are decoupled from C# code so designers
 
 ## 4. AI-Assisted Automated Verification (62 EditMode Unit Tests)
 
-> **[MEDIA PLACEHOLDER — Unity Test Runner Screenshot]**  
-> *Insert a screenshot of Unity's Test Runner window showing all 62 EditMode tests passing in green.*
+![gameplay](guide-assets/tests.gif)
 
 ### Engineering Rationale: Architecture First, Boilerplate Automated
 The **62 NUnit EditMode tests** (`CombatPowersTests` and `BriscaRulesTest`) were generated with AI assistance rather than hand-written line by line. Writing repetitive assertion boilerplate adds zero architectural or game design value; the core engineering effort went into **designing a pure-C#, stateless domain layer** (`BriscaRules`, `CombatManager`, `PlayerState`, `Deck`, `Power`, `StatusEffect`) decoupled from Unity's scene graph and UI lifecycle so the entire combinatorial rule space could be verified in milliseconds without entering Play Mode.
