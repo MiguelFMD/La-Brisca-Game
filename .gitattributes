@@ -171,9 +171,5 @@ Packages/packages-lock.json linguist-generated
 LightingData.asset     binary
 
 
-Assets/TextMesh?Pro/** linguist-generated
-Assets/Art/** linguist-generated
-*.shader linguist-generated
-*.hlsl linguist-generated
-*.cginc linguist-generated
+Assets/TextMesh?Pro/** linguist-vendored
 
