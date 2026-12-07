@@ -172,4 +172,10 @@ LightingData.asset     binary
 
 
 Assets/TextMesh?Pro/** linguist-vendored
+*.shader linguist-generated
+*.shadergraph linguist-generated
+*.shadersubgraph linguist-generated
+*.compute linguist-generated
+*.hlsl linguist-generated
+*.cginc linguist-generated
 
